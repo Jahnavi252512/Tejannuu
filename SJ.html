@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sai Teja ❤️ Jahnavi</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .active {
+      display: flex;
+      animation: slideIn 0.9s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.6rem;
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 36px;
+      font-size: 20px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: white;
+      color: #ff2e63;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    #no {
+      position: absolute;
+    }
+
+    img {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin: 20px 0;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+  <h1>Nannnaaaa ❤️</h1>
+  <p>Will you be my Valentine… today and forever? 💘</p>
+  <p>Try to Click No</p>
+  <div>
+    <button onclick="nextSlide()">Yes 💖</button>
+    <button id="no">No 😜</button>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+  <h1>Our Beginning 🥰</h1>
+  <img src="us1.jpg">
+  <p>
+    From the day we chose each other,<br>
+    love became our strength ❤️
+  </p>
+  <button onclick="nextSlide()">Next 💕</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+  <h1>Our Struggles 🥹</h1>
+  <img src="us2.jpg">
+  <p>
+    10 months of patience, tears, hope, and faith…<br>
+    we stood strong, together 🤍
+  </p>
+  <button onclick="nextSlide()">Next 💖</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="slide4">
+  <h1>A Miracle ✨</h1>
+  <p>
+    When our parents accepted our love,<br>
+    every pain turned into happiness 💐
+  </p>
+  <button onclick="nextSlide()">Next 💝</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="slide5">
+  <h1>Forever Begins 💍</h1>
+  <img src="us3.jpg">
+  <p>
+    After everything we faced…<br>
+    we are finally going to get married ❤️
+  </p>
+  <button onclick="nextSlide()">One Last 💘</button>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide" id="slide6">
+  <h1>I Loveeeeee Youuuuu Sooooooooo Muchhhh Nannnaaluuu ❤️</h1>
+  <p>
+    You are my Valentine,<br>
+    my partner, my husband-to-be 💕<br><br>
+    Forever starts with us ✨<br>
+    Happy Valentines day My Bangarammmmmm.......<br>
+    Sending you lots of Hugs..........
+  </p>
+</div>
+
+<script>
+let currentSlide = 1;
+
+function nextSlide() {
+  document.getElementById("slide" + currentSlide).classList.remove("active");
+  currentSlide++;
+  document.getElementById("slide" + currentSlide).classList.add("active");
+}
+
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
